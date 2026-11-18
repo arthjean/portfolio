@@ -16,7 +16,7 @@ export const siteConfig = {
     "Arthur Jean, developer tools for AI coding agents and agentic workflows",
   profileImage: "/images/avatar.png",
   profileImageAlt: "Portrait of Arthur Jean",
-  lastModified: "2026-11-05",
+  lastModified: "2026-11-18",
   keywords: [
     "developer tools",
     "AI coding agents",
@@ -150,6 +150,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    title: "Crow Bot",
+    description:
+      "AI teammates with their own computer. They keep working when your laptop is closed.",
+    tags: ["Desktop App", "Rust", "AI Agents"],
+    url: null,
+    meta: "2026, Prototype",
+    logo: { src: "/images/projects/crowbot.png" },
+  },
+  {
     title: "Rust Doctor",
     description: "Your agent writes bad Rust. This catches it.",
     tags: ["Dev Tool", "Rust", "MCP"],
@@ -201,6 +210,18 @@ export const projects: Project[] = [
     url: "https://github.com/arthjean/neo-compute",
     meta: "2026, Open source",
     logo: { src: "/images/projects/neo-compute.svg" },
+  },
+  {
+    title: "Corpus Engineer",
+    description:
+      "Long-form technical notes, in French, on how Paneflow works under the hood.",
+    tags: ["Writing", "Next.js", "MDX"],
+    url: "https://corpus-engineer.vercel.app",
+    meta: "2026, Articles",
+    logo: {
+      src: "/images/projects/corpus-engineer.svg",
+      darkSrc: "/images/projects/corpus-engineer-dark.svg",
+    },
   },
 ];
 
