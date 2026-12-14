@@ -48,7 +48,7 @@ export function buildHomepageMarkdown(posts: Post[] = []): string {
 
 > ${siteConfig.description}
 
-Independent software engineer based in Nantes, France. I build developer tools for the new way of coding, with a focus on Paneflow, Cerata, neo-compute, and agent-native workflows.
+I started my career at Avancial, SNCF Group's tech subsidiary, as the only developer on a team of testers. From 2024 to 2026, I ran StriveX, my own freelance business, as its founder and software engineer, building software for clients. Since then, I have been independent, focused on creating my own open-source developer tools. My main project is Paneflow, a modern multiplexer, built for you and your agents, on Mac, Windows, and Linux.
 
 ## Projects
 

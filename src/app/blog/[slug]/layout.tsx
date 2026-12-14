@@ -9,6 +9,7 @@ export default function PostLayout({
 }) {
   return (
     <SiteShell
+      wide
       header={
         <>
           <BackLink href="/blog" label="All posts" />

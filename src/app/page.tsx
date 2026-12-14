@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 import {
-  BiographySection,
-  ExperienceSection,
-  HeroSection,
+  IntroSection,
   ProjectsSection,
   SiteShell,
+  StatusLine,
+  WorkSection,
   WritingSection,
 } from "@/components";
 import { getPublishedPosts } from "@/lib/blog";
@@ -82,11 +82,11 @@ export default async function Home() {
         }}
       />
       <SiteShell>
-        <HeroSection />
+        <IntroSection />
+        <WorkSection />
         <ProjectsSection />
         <WritingSection posts={posts} />
-        <ExperienceSection />
-        <BiographySection />
+        <StatusLine />
       </SiteShell>
     </>
   );

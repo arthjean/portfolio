@@ -2,21 +2,28 @@ import type { ReactNode } from "react";
 
 import { FooterSection } from "@/components/sections/FooterSection";
 
-/* One centered column for every route: the home page, the writing index, an
-   article and the legal pages all read at the same measure. Chrome is limited
-   to what a page needs above its content, a way back and at most one action,
-   and the footer below it. */
+/* One column for every route: 460px with 80px of margin from the md
+   breakpoint, 24px below it. An article widens to the reading measure so its
+   code blocks have room; everything else keeps the home column. */
 export function SiteShell({
   header,
+  wide = false,
   children,
 }: {
   header?: ReactNode;
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto w-full max-w-[calc(var(--measure)+3rem)] px-6 pt-12 pb-16 sm:pt-24 sm:pb-24">
+    <div
+      className={
+        wide
+          ? "mx-auto w-full max-w-[calc(var(--measure)+3rem)] px-6 pt-6 md:max-w-[calc(var(--measure)+10rem)] md:px-20 md:pt-20"
+          : "mx-auto w-full max-w-[calc(var(--column)+3rem)] px-6 pt-6 md:max-w-[calc(var(--column)+10rem)] md:px-20 md:pt-20"
+      }
+    >
       {header && (
-        <header className="mb-16 flex min-h-9 items-center justify-between gap-2 sm:mb-24">
+        <header className="mt-10 mb-12 flex min-h-9 items-center justify-between gap-2">
           {header}
         </header>
       )}

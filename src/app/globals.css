@@ -1,63 +1,63 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:is(.dark *));
+/* The theme follows the system, like the page this design reproduces: one
+   mechanism, no toggle, no stored preference. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 :root {
   color-scheme: light;
 
-  /* Light ramp: achromatic, one step per role. The light end is dense on
-     purpose: the page, a card, a hovered row and a control all sit within a few
-     points of lightness and still have to read as four different surfaces. */
-  --gray-1: oklch(1 0 0);
-  --gray-2: oklch(0.9911 0 0);
-  --gray-3: oklch(0.9642 0 0);
-  --gray-4: oklch(0.9551 0 0);
-  --gray-5: oklch(0.931 0 0);
-  --gray-6: oklch(0.9067 0 0);
-  --gray-7: oklch(0.8853 0 0);
-  --gray-8: oklch(0.61 0 0);
-  --gray-9: oklch(0.5417 0 0);
-  --gray-10: oklch(0.3791 0 0);
-  --gray-11: oklch(0.2435 0 0);
+  /* Neutral ramp, measured on alasdairmonk.com (Tailwind's neutral scale).
+     Only the steps a role below uses are declared. One deliberate departure:
+     the reference sets labels and dates in neutral-400 on white (2.5:1) and
+     secondary text in neutral-500 on near-black (4.2:1, 3.8:1 on a hovered
+     row). Light labels move to neutral-500 and dark secondary text to the
+     added 450 step, so every text pair clears WCAG's 4.5:1. */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3;
+  --neutral-450: #808080;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+  --neutral-950: #0a0a0a;
 
-  /* Dark ramp: its own material, not the light one reversed. Surfaces climb in
-     smaller steps because dark tones separate faster, and the ink stops short
-     of white so a long article does not glare. */
-  --gray-dark-1: oklch(0.17 0 0);
-  --gray-dark-2: oklch(0.195 0 0);
-  --gray-dark-3: oklch(0.215 0 0);
-  --gray-dark-4: oklch(0.245 0 0);
-  --gray-dark-5: oklch(0.27 0 0);
-  --gray-dark-6: oklch(0.285 0 0);
-  --gray-dark-7: oklch(0.34 0 0);
-  --gray-dark-8: oklch(0.38 0 0);
-  --gray-dark-9: oklch(0.56 0 0);
-  --gray-dark-10: oklch(0.7 0 0);
-  --gray-dark-11: oklch(0.83 0 0);
-  --gray-dark-12: oklch(0.95 0 0);
-
-  /* Semantic roles. Components only ever read these. Measured against the
-     page: ink 15.9:1, body 9.8:1, muted 4.9:1, faint 3.7:1 (icons only). */
-  --bg: var(--gray-2);
-  --surface: var(--gray-1);
-  --surface-hover: var(--gray-3);
-  --control: var(--gray-4);
-  --control-hover: var(--gray-5);
-  --line: var(--gray-5);
-  --line-strong: var(--gray-7);
-  --selection: var(--gray-6);
-  --fg-faint: var(--gray-8);
-  --fg-muted: var(--gray-9);
-  --fg-body: var(--gray-10);
-  --fg: var(--gray-11);
+  /* Semantic roles. Components only ever read these. */
+  --bg: var(--neutral-0);
+  --surface: var(--neutral-0);
+  --surface-hover: var(--neutral-50);
+  --control: var(--neutral-100);
+  --control-hover: var(--neutral-200);
+  /* `rule` separates list rows, `line` draws structure (tables, inputs). */
+  --rule: var(--neutral-100);
+  --line: var(--neutral-200);
+  --line-strong: var(--neutral-300);
+  --link-underline: #cccccc;
+  --selection: var(--neutral-200);
+  /* On white: 4.7:1, 4.5:1 on the hover fill. */
+  --fg-label: var(--neutral-500);
+  --fg-faint: var(--neutral-500);
+  --fg-muted: var(--neutral-500);
+  --fg-body: var(--neutral-500);
+  --fg-icon: var(--neutral-600);
+  --fg: var(--neutral-700);
+  --fg-strong: var(--neutral-900);
   --focus: var(--fg-muted);
-  --available: oklch(0.49 0.12 150);
+  --available: #4ade80;
   --destructive: oklch(0.505 0.195 25);
-  --destructive-foreground: var(--gray-1);
+  --destructive-foreground: var(--neutral-0);
 
-  /* Elevation is a hairline ring plus a short drop, never a blur: the card
-     edge stays crisp and the lift is felt rather than seen. */
+  /* Icon tiles in list rows: four stacked 2% drops, the reference's
+     `shadow-shorter`. */
+  --elevation-tile:
+    0 1px 1px 0 rgb(0 0 0 / 0.02), 0 2px 2px 0 rgb(0 0 0 / 0.02),
+    0 4px 4px 0 rgb(0 0 0 / 0.02), 0 6px 8px 0 rgb(0 0 0 / 0.02);
   --elevation-ring:
     0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06),
     0 2px 4px 0 oklch(0 0 0 / 0.04);
@@ -66,8 +66,9 @@
     0 2px 4px 0 oklch(0 0 0 / 0.06);
   --image-outline: oklch(0 0 0 / 0.1);
 
-  /* One reading measure for the whole site: the home column, the article body
-     and the legal pages all land on it. */
+  /* The home column, 460px as on the reference. Articles keep a wider reading
+     measure so code blocks do not scroll on every line. */
+  --column: 28.75rem;
   --measure: 38.125rem;
 
   /* Rainbow accent: one lightness/chroma pair, hues supplied per gradient stop. */
@@ -98,37 +99,43 @@
   --ring: var(--focus);
 }
 
-.dark {
-  color-scheme: dark;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
 
-  --bg: var(--gray-dark-1);
-  --surface: var(--gray-dark-2);
-  --surface-hover: var(--gray-dark-3);
-  --control: var(--gray-dark-4);
-  --control-hover: var(--gray-dark-6);
-  --line: var(--gray-dark-5);
-  --line-strong: var(--gray-dark-8);
-  --selection: var(--gray-dark-7);
-  --fg-faint: var(--gray-dark-9);
-  --fg-muted: var(--gray-dark-10);
-  --fg-body: var(--gray-dark-11);
-  --fg: var(--gray-dark-12);
-  --available: oklch(0.76 0.15 150);
-  --destructive: oklch(0.704 0.18 22);
-  --destructive-foreground: var(--gray-dark-1);
+    --bg: var(--neutral-950);
+    --surface: var(--neutral-900);
+    --surface-hover: var(--neutral-900);
+    --control: var(--neutral-800);
+    --control-hover: var(--neutral-700);
+    --rule: var(--neutral-900);
+    --line: var(--neutral-800);
+    --line-strong: var(--neutral-700);
+    --selection: var(--neutral-800);
+    /* On the page 5.0:1, 4.5:1 on the hover fill. */
+    --fg-label: var(--neutral-400);
+    --fg-faint: var(--neutral-450);
+    --fg-muted: var(--neutral-450);
+    --fg-body: var(--neutral-400);
+    --fg-icon: var(--neutral-400);
+    --fg: var(--neutral-300);
+    --fg-strong: var(--neutral-50);
+    --destructive: oklch(0.704 0.18 22);
+    --destructive-foreground: var(--neutral-950);
 
-  --elevation-ring:
-    0 0 0 1px oklch(1 0 0 / 0.07), 0 1px 2px -1px oklch(0 0 0 / 0.4),
-    0 2px 4px 0 oklch(0 0 0 / 0.3);
-  --elevation-ring-hover:
-    0 0 0 1px oklch(1 0 0 / 0.11), 0 1px 2px -1px oklch(0 0 0 / 0.4),
-    0 2px 4px 0 oklch(0 0 0 / 0.3);
-  --image-outline: oklch(1 0 0 / 0.1);
+    --elevation-ring:
+      0 0 0 1px oklch(1 0 0 / 0.07), 0 1px 2px -1px oklch(0 0 0 / 0.4),
+      0 2px 4px 0 oklch(0 0 0 / 0.3);
+    --elevation-ring-hover:
+      0 0 0 1px oklch(1 0 0 / 0.11), 0 1px 2px -1px oklch(0 0 0 / 0.4),
+      0 2px 4px 0 oklch(0 0 0 / 0.3);
+    --image-outline: oklch(1 0 0 / 0.1);
 
-  --rainbow-l: 0.79;
-  --rainbow-c: 0.15;
-  --shimmer-base: oklch(0.82 0.132 315);
-  --shimmer-sweep: oklch(0.95 0.05 315);
+    --rainbow-l: 0.79;
+    --rainbow-c: 0.15;
+    --shimmer-base: oklch(0.82 0.132 315);
+    --shimmer-sweep: oklch(0.95 0.05 315);
+  }
 }
 
 @theme inline {
@@ -137,9 +144,13 @@
   --color-surface-hover: var(--surface-hover);
   --color-control: var(--control);
   --color-control-hover: var(--control-hover);
+  --color-rule: var(--rule);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-fg: var(--fg);
+  --color-fg-strong: var(--fg-strong);
+  --color-fg-label: var(--fg-label);
+  --color-fg-icon: var(--fg-icon);
   --color-fg-body: var(--fg-body);
   --color-fg-muted: var(--fg-muted);
   --color-fg-faint: var(--fg-faint);
@@ -163,15 +174,16 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
+  --shadow-tile: var(--elevation-tile);
   --shadow-ring: var(--elevation-ring);
   --shadow-ring-hover: var(--elevation-ring-hover);
 
-  --font-sans:
-    var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
-  --font-serif:
-    var(--font-instrument-serif), "Instrument Serif", ui-serif, Georgia, serif;
-  --font-signature: var(--font-petemoss), "Petemoss", cursive;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* The system monospace, as on the reference: SF Mono on a Mac, Consolas on
+     Windows. */
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 }
 
 @layer base {
@@ -191,8 +203,7 @@
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01", "ss03";
-    line-height: 1.625;
+    line-height: 1.5;
     text-rendering: optimizeLegibility;
   }
 
@@ -207,23 +218,26 @@
   }
 }
 
-/* A link inside running text: ink against the muted paragraph, with an
-   underline in a rule tone that only darkens on hover. The underline keeps
-   links recognizable without leaning on the color difference alone. */
+/* A link inside running text: a 1px rule under the word, as on the
+   reference. The rule keeps links recognizable without leaning on color. */
 .prose-link {
   color: var(--fg);
-  font-weight: 450;
-  text-decoration-line: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-  transition-property: color, text-decoration-color;
+  border-bottom: 1px solid var(--link-underline);
+  transition-property: color, border-color;
   transition-duration: 150ms;
   transition-timing-function: ease-out;
 }
 
+@media (prefers-color-scheme: dark) {
+  .prose-link {
+    color: var(--fg-body);
+  }
+}
+
 @media (hover: hover) {
   .prose-link:hover {
-    text-decoration-color: var(--fg-muted);
+    color: var(--fg-strong);
+    border-color: var(--fg-muted);
   }
 }
 
@@ -974,12 +988,14 @@
   text-decoration: var(--shiki-light-text-decoration);
 }
 
-.dark .article-code .shiki,
-.dark .article-code .shiki span {
-  color: var(--shiki-dark);
-  font-style: var(--shiki-dark-font-style);
-  font-weight: var(--shiki-dark-font-weight);
-  text-decoration: var(--shiki-dark-text-decoration);
+@media (prefers-color-scheme: dark) {
+  .article-code .shiki,
+  .article-code .shiki span {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
+    font-weight: var(--shiki-dark-font-weight);
+    text-decoration: var(--shiki-dark-text-decoration);
+  }
 }
 
 .rainbow-text {

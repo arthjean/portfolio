@@ -2,19 +2,19 @@
 export const siteConfig = {
   name: "Arthur Jean",
   handle: "arthurjean.com",
-  role: "Independent software engineer",
+  role: "Software engineer",
   pitch: "I build developer tools for the new way of coding.",
   location: "Remote · France",
   language: "en",
   locale: "en_US",
   title: "Arthur Jean | Developer tools for AI coding agents",
   description:
-    "Indie Maker building dev tools, coding agent workflows, open-source software, and products for the new way of coding.",
+    "Software engineer from France. I build open-source developer tools, starting with Paneflow, a modern multiplexer, built for you and your agents.",
   url: "https://arthurjean.com",
   ogImage: "/og-image.png",
   ogImageAlt:
     "Arthur Jean, developer tools for AI coding agents and agentic workflows",
-  profileImage: "/images/avatar.png",
+  profileImage: "/images/arthur-jean.jpg",
   profileImageAlt: "Portrait of Arthur Jean",
   lastModified: "2026-11-18",
   keywords: [
@@ -125,6 +125,11 @@ export const aiSkills = [
 export interface Project {
   title: string;
   description: string;
+  /** One line for the home list, where the row has room for about 50
+      characters beside the badge. */
+  tagline: string;
+  /** Where or how it runs, shown as a pill at the end of the row. */
+  badge: string;
   tags: string[];
   url: string | null;
   meta: string;
@@ -142,58 +147,62 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Paneflow",
-    description: "Cross-platform GPUI app for parallel coding agents.",
+    tagline: "A modern multiplexer for you and your agents.",
+    badge: "Desktop",
+    description:
+      "A modern multiplexer, built for you and your agents, on Mac, Windows, and Linux.",
     tags: ["Dev Tool", "Rust", "GPU"],
     url: "https://paneflow.dev",
     meta: "2025, Open source",
-    logo: { src: "/images/projects/paneflow.png" },
+    logo: { src: "/images/projects/paneflow-glass.svg" },
     featured: true,
   },
   {
-    title: "Crow Bot",
+    title: "Kori",
+    tagline: "Unofficial Linux control for NZXT Kraken and RGB.",
+    badge: "Linux",
     description:
-      "AI teammates with their own computer. They keep working when your laptop is closed.",
-    tags: ["Desktop App", "Rust", "AI Agents"],
-    url: null,
-    meta: "2026, Prototype",
-    logo: { src: "/images/projects/crowbot.png" },
+      "Native Linux control for NZXT Kraken and RGB hardware. Rust and GPUI, local-only, no browser runtime. Unofficial.",
+    tags: ["Desktop App", "Rust", "Linux"],
+    url: "https://kori.arthurjean.com",
+    meta: "2026, Open source",
+    logo: { src: "/images/projects/kori-kanji.png" },
+  },
+  {
+    title: "neo-compute",
+    tagline: "Computer use for Claude Code on Windows 11.",
+    badge: "MCP",
+    description:
+      "Computer use for Claude Code on Windows 11. One Zig binary, no network.",
+    tags: ["MCP", "Zig", "AI Agents"],
+    url: "https://github.com/arthjean/neo-compute",
+    meta: "2026, Open source",
+    logo: { src: "/images/projects/neo-compute.svg" },
   },
   {
     title: "Rust Doctor",
+    tagline: "Your agent writes bad Rust. This catches it.",
+    badge: "CLI",
     description: "Your agent writes bad Rust. This catches it.",
     tags: ["Dev Tool", "Rust", "MCP"],
     url: "https://rust-doctor.vercel.app",
     meta: "2025, Open source",
-    logo: { src: "/images/projects/rust-doctor.png" },
+    logo: { src: "/images/projects/rust-doctor-trim.png" },
   },
   {
     title: "Mistral Vibe RS",
+    tagline: "Mistral's coding agent, rebuilt from scratch in Rust.",
+    badge: "CLI",
     description: "Mistral's coding agent, rebuilt from scratch in Rust.",
     tags: ["CLI", "Rust", "AI Agents"],
     url: "https://github.com/arthjean/mistral-vibe-rs",
     meta: "2026, Open source",
-    logo: { src: "/images/projects/mistral-vibe-rs.png" },
-  },
-  {
-    title: "Kori",
-    description:
-      "Native Linux control for NZXT Kraken and RGB hardware. Rust and GPUI, local-only, no browser runtime. Unofficial.",
-    tags: ["Desktop App", "Rust", "Linux"],
-    url: "https://github.com/arthjean/kori",
-    meta: "2026, Open source",
-    logo: { src: "/images/projects/kori.png" },
-  },
-  {
-    title: "Cerata",
-    description:
-      "Native Markdown editor with live preview. Rust and GPUI, plain files, no webview.",
-    tags: ["Desktop App", "Rust", "Markdown"],
-    url: "https://github.com/arthjean/cerata",
-    meta: "2026, Open source",
-    logo: { src: "/images/projects/cerata.png" },
+    logo: { src: "/images/projects/mistral-vibe-rs-trim.png" },
   },
   {
     title: "pf",
+    tagline: "Tiny native coding agent in Zig.",
+    badge: "CLI",
     description:
       "Tiny native coding agent in Zig. Any model, shell-like output, embeddable over ACP.",
     tags: ["CLI", "Zig", "AI Agents"],
@@ -203,25 +212,40 @@ export const projects: Project[] = [
     wordmark: "\u{1D491}f",
   },
   {
-    title: "neo-compute",
+    title: "Cerata",
+    tagline: "Native Markdown editor with live preview.",
+    badge: "Desktop",
     description:
-      "Computer use for Claude Code on Windows 11. One Zig binary, no network.",
-    tags: ["MCP", "Zig", "AI Agents"],
-    url: "https://github.com/arthjean/neo-compute",
+      "Native Markdown editor with live preview. Rust and GPUI, plain files, no webview.",
+    tags: ["Desktop App", "Rust", "Markdown"],
+    url: "https://github.com/arthjean/cerata",
     meta: "2026, Open source",
-    logo: { src: "/images/projects/neo-compute.svg" },
+    logo: { src: "/images/projects/cerata.png" },
   },
   {
     title: "Corpus Engineer",
+    tagline: "Notes on how Paneflow works under the hood.",
+    badge: "Web",
     description:
       "Long-form technical notes, in French, on how Paneflow works under the hood.",
     tags: ["Writing", "Next.js", "MDX"],
     url: "https://corpus-engineer.vercel.app",
     meta: "2026, Articles",
     logo: {
-      src: "/images/projects/corpus-engineer.svg",
-      darkSrc: "/images/projects/corpus-engineer-dark.svg",
+      src: "/images/projects/corpus-engineer-trim.svg",
+      darkSrc: "/images/projects/corpus-engineer-dark-trim.svg",
     },
+  },
+  {
+    title: "Crow Bot",
+    tagline: "AI teammates with their own computer.",
+    badge: "Desktop",
+    description:
+      "AI teammates with their own computer. They keep working when your laptop is closed.",
+    tags: ["Desktop App", "Rust", "AI Agents"],
+    url: "https://github.com/arthjean/crowbot",
+    meta: "2026, Prototype",
+    logo: { src: "/images/projects/crowbot-trim.png" },
   },
 ];
 
@@ -330,13 +354,17 @@ export interface ExperienceRole {
   title: string;
   contract: string;
   period: string;
+  /** The span the home list shows, in years: "2023 – 2025". */
+  years: string;
   setup: string;
   highlights: string[];
 }
 
 export interface Experience {
   company: string;
-  logo: "independent" | "avancial";
+  logo: "independent" | "strivex" | "avancial";
+  /** Where the row links; none for a company whose site is gone. */
+  url?: string;
   location: string;
   roles: ExperienceRole[];
 }
@@ -345,12 +373,14 @@ export const experiences: Experience[] = [
   {
     company: "Independent",
     logo: "independent",
+    url: "https://github.com/arthjean",
     location: "Nantes, France",
     roles: [
       {
         title: "Software Engineer, Open Source",
         contract: "Full-time",
-        period: "07.2025 – Present",
+        period: "2026 – Present",
+        years: "2026 – Now",
         setup: "Remote",
         highlights: [
           "Paneflow: a native Rust and GPUI workspace for coding agents, shipped on Linux, macOS, and Windows.",
@@ -363,14 +393,31 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    company: "StriveX",
+    logo: "strivex",
+    location: "Nantes, France",
+    roles: [
+      {
+        title: "Founder",
+        contract: "Self-employed",
+        period: "11.2024 – 2026",
+        years: "2024 – 2026",
+        setup: "Remote",
+        highlights: ["My own software business, closed in 2026."],
+      },
+    ],
+  },
+  {
     company: "Avancial",
     logo: "avancial",
+    url: "https://www.avancial.com/",
     location: "Nantes, France",
     roles: [
       {
         title: "Full Stack Software Engineer",
         contract: "Fixed-term",
         period: "03.2023 – 06.2025",
+        years: "2023 – 2025",
         setup: "On-site",
         highlights: [
           "Sole developer on the team, from architecture through production.",
@@ -392,7 +439,7 @@ export const faqItems = [
   {
     question: "What are you working on right now?",
     answer:
-      "Paneflow is the main project: a native workspace for running multiple coding agents in parallel.",
+      "Paneflow is the main project: a modern multiplexer, built for you and your agents, on Mac, Windows, and Linux.",
   },
   {
     question: "How do you work?",

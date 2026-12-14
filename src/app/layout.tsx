@@ -1,26 +1,14 @@
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Petemoss } from "next/font/google";
+import { Inter } from "next/font/google";
 
 import { siteConfig } from "@/lib/site.config";
 
 import "./globals.css";
 import { Providers } from "./providers";
 
-// Only the italic is ever set: one accent word in running text.
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
-});
-
-const petemoss = Petemoss({
-  variable: "--font-petemoss",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -49,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
 
@@ -60,21 +48,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // The font variables live on the root so the theme's font stacks, which
-    // are declared on `:root`, can resolve them.
-    <html
-      lang={siteConfig.language}
-      suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable} ${petemoss.variable}`}
-    >
+    // The font variable lives on the root so the theme's font stack, which is
+    // declared on `:root`, can resolve it.
+    <html lang={siteConfig.language} className={inter.variable}>
       <head>
-        {/* Prevent flash of wrong theme */}
-        <script
-          // oxlint-disable-next-line react/no-danger -- inline script for theme flash prevention
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
-          }}
-        />
         {/* Mastodon profile verification (rel=me, IndieWeb-style). Lets
             mastodon.social tick the Portfolio field green on @arthurjdev. */}
         <link rel="me" href={siteConfig.links.mastodon} />
