@@ -42,6 +42,8 @@ export function getJsonLd() {
     "@type": "Person",
     "@id": personId,
     name: siteConfig.name,
+    givenName: "Arthur",
+    familyName: "Jean",
     url: siteConfig.url,
     image: {
       "@type": "ImageObject",
@@ -55,7 +57,12 @@ export function getJsonLd() {
     email: siteConfig.links.email,
     homeLocation: {
       "@type": "Place",
-      name: "France",
+      name: `${siteConfig.city}, France`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: siteConfig.city,
+        addressCountry: siteConfig.countryCode,
+      },
     },
     mainEntityOfPage: {
       "@id": profilePageId,
@@ -65,6 +72,8 @@ export function getJsonLd() {
       siteConfig.links.github,
       siteConfig.links.x,
       siteConfig.links.mastodon,
+      siteConfig.links.devto,
+      siteConfig.links.crates,
     ],
     knowsAbout: [
       "Next.js",
@@ -141,10 +150,14 @@ export function getJsonLd() {
 /* The article graph carries the canonical `Person` node alongside the post so
    the `@id` in `author` and `publisher` resolves on the page itself, instead of
    pointing at an entity a validator would have to fetch from the homepage. The
-   node is reused verbatim, never restated with a subset of its properties. */
+   node is reused verbatim, never restated with a subset of its properties.
+   The breadcrumb mirrors the page's own back link (Home, Writing, post), and
+   the image is the per-post card the build prerenders, which Google asks for
+   before it shows an article with a thumbnail. */
 export function getBlogPostingJsonLd(post: Post) {
   const personId = `${siteConfig.url}/#person`;
   const url = absoluteUrl(`/blog/${post.slug}`);
+  const blogUrl = absoluteUrl("/blog");
 
   const blogPosting = {
     "@type": "BlogPosting",
@@ -156,10 +169,22 @@ export function getBlogPostingJsonLd(post: Post) {
     },
     headline: post.meta.title,
     description: post.meta.description,
+    image: {
+      "@type": "ImageObject",
+      url: `${url}/opengraph-image`,
+      width: 1200,
+      height: 630,
+    },
     inLanguage: siteConfig.language,
     datePublished: post.meta.publishedAt,
     ...(post.meta.updatedAt ? { dateModified: post.meta.updatedAt } : {}),
     ...(post.meta.tags?.length ? { keywords: post.meta.tags } : {}),
+    isPartOf: {
+      "@type": "Blog",
+      "@id": `${blogUrl}#blog`,
+      url: blogUrl,
+      name: `Writing by ${siteConfig.name}`,
+    },
     author: {
       "@id": personId,
     },
@@ -168,13 +193,24 @@ export function getBlogPostingJsonLd(post: Post) {
     },
   };
 
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "Writing", item: blogUrl },
+      { "@type": "ListItem", position: 3, name: post.meta.title, item: url },
+    ],
+  };
+
   const { person } = getJsonLd();
 
   return {
     graph: {
       "@context": "https://schema.org",
-      "@graph": [blogPosting, person],
+      "@graph": [blogPosting, breadcrumb, person],
     },
     blogPosting,
+    breadcrumb,
   };
 }

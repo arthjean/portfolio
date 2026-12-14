@@ -5,18 +5,22 @@ export const siteConfig = {
   role: "Software engineer",
   pitch: "I build developer tools for the new way of coding.",
   location: "Remote · France",
+  /** Where Arthur lives, for the Person entity: it tells him apart from the
+      other people named Arthur Jean (and the actress Jean Arthur). */
+  city: "Nantes",
+  countryCode: "FR",
   language: "en",
   locale: "en_US",
-  title: "Arthur Jean | Developer tools for AI coding agents",
+  title: "Arthur Jean, software engineer | Tools for AI coding agents",
   description:
-    "Software engineer from France. I build open-source developer tools, starting with Paneflow, a modern multiplexer, built for you and your agents.",
+    "Software engineer in Nantes, France, building open-source developer tools. Paneflow is the first: a modern multiplexer, built for you and your agents.",
   url: "https://arthurjean.com",
   ogImage: "/og-image.png",
   ogImageAlt:
     "Arthur Jean, developer tools for AI coding agents and agentic workflows",
   profileImage: "/images/arthur-jean.jpg",
   profileImageAlt: "Portrait of Arthur Jean",
-  lastModified: "2026-11-18",
+  lastModified: "2026-12-14",
   keywords: [
     "developer tools",
     "AI coding agents",
@@ -37,6 +41,8 @@ export const siteConfig = {
     github: "https://github.com/arthjean",
     x: "https://x.com/arthurjdev",
     mastodon: "https://mastodon.social/@arthurjdev",
+    devto: "https://dev.to/arthurj-dev",
+    crates: "https://crates.io/users/arthjean",
     cal: "https://cal.com/arthurjean/30min",
   },
   navLinks: [

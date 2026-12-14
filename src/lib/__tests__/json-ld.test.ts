@@ -49,6 +49,16 @@ describe("getJsonLd", () => {
     it("includes sameAs social links", () => {
       expect(jsonLd.person.sameAs).toContain(siteConfig.links.linkedin);
       expect(jsonLd.person.sameAs).toContain(siteConfig.links.github);
+      expect(jsonLd.person.sameAs).toContain(siteConfig.links.devto);
+      expect(jsonLd.person.sameAs).toContain(siteConfig.links.crates);
+    });
+
+    it("places Arthur in Nantes to tell him apart from namesakes", () => {
+      expect(jsonLd.person.homeLocation.address).toEqual({
+        "@type": "PostalAddress",
+        addressLocality: "Nantes",
+        addressCountry: "FR",
+      });
     });
   });
 
@@ -155,9 +165,34 @@ describe("getBlogPostingJsonLd", () => {
     const { graph, blogPosting } = getBlogPostingJsonLd(post("graph"));
 
     expect(graph["@context"]).toBe("https://schema.org");
-    expect(graph["@graph"]).toHaveLength(2);
+    expect(graph["@graph"]).toHaveLength(3);
     expect(graph["@graph"][0]).toBe(blogPosting);
-    expect(graph["@graph"][1]).toEqual(getJsonLd().person);
+    expect(graph["@graph"]).toContainEqual(getJsonLd().person);
+  });
+
+  it("gives the article its prerendered card as image", () => {
+    const { blogPosting } = getBlogPostingJsonLd(post("with-image"));
+
+    expect(blogPosting.image).toEqual({
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/blog/with-image/opengraph-image`,
+      width: 1200,
+      height: 630,
+    });
+  });
+
+  it("ships a Home > Writing > post breadcrumb", () => {
+    const { breadcrumb } = getBlogPostingJsonLd(post("crumbs"));
+
+    expect(breadcrumb["@type"]).toBe("BreadcrumbList");
+    expect(breadcrumb.itemListElement.map((item) => item.item)).toEqual([
+      siteConfig.url,
+      `${siteConfig.url}/blog`,
+      `${siteConfig.url}/blog/crumbs`,
+    ]);
+    expect(breadcrumb.itemListElement.at(-1)?.name).toBe(
+      "Shipping a blog without a content layer",
+    );
   });
 
   it("emits dateModified only when the post declares an update", () => {
