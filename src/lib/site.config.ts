@@ -160,7 +160,7 @@ export const projects: Project[] = [
     tags: ["Dev Tool", "Rust", "GPU"],
     url: "https://paneflow.dev",
     meta: "2025, Open source",
-    logo: { src: "/images/projects/paneflow-glass.svg" },
+    logo: { src: "/images/projects/paneflow-mesh-glass.png" },
     featured: true,
   },
   {
